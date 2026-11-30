@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro de Produção — Líquidos (Supra)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* ==== Paleta clara — mesma linha do formulário de Pesagem/Mistura ==== */
+  --verde-p:#0FA895;     --verde-p-esc:#0B6D5F;   --verde-p-bg:#D7F5EF;   /* Fracionamento/Separação/Pesagem — verde piscina */
+  --roxo:#7030A0;        --roxo-bg:#EDE2F5;                            /* Mistura em Tanques */
+  --teal:#2E6FA3;        --teal-bg:#D9E7F2;                            /* Envase */
+  --ambar:#C55A11;       --ambar-bg:#FCE4D6;                           /* Rotulagem */
+  --verde:#375623;       --verde-bg:#E2EFDA;                           /* Embalagem / sucesso */
+  --vermelho:#C00000;    --vermelho-bg:#FFCCCC;
+  --cinza-900:#1F2A33;   --cinza-700:#2C363E;   --cinza-500:#3D4952;
+  --cinza-300:#D6DEE5;   --cinza-100:#F0F4F8;   --branco:#FFFFFF;
+  --sombra: 0 2px 6px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;font-family:'Work Sans',Arial,sans-serif;
+  background:var(--cinza-100);
+  color:var(--cinza-900);
+  min-height:100vh;
+}
+h1,h2,label,legend,.op-tag{font-family:'Fraunces',Georgia,serif;}
+
+header{
+  position:relative;overflow:hidden;
+  background:linear-gradient(120deg,var(--verde-p-esc),var(--verde-p) 120%);
+  color:#fff;padding:18px 24px;
+  display:flex;align-items:center;gap:12px;
+  box-shadow:0 2px 10px rgba(31,56,100,.25);
+}
+header .selo{
+  width:40px;height:40px;border-radius:50%;
+  background:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;
+  box-shadow:0 0 0 3px rgba(255,255,255,.25), 0 3px 8px rgba(0,0,0,.15);
+}
+header h1{font-size:17px;margin:0;font-weight:600;letter-spacing:.3px;}
+header p{margin:2px 0 0;font-size:11.5px;opacity:.9;color:#E4ECF7;font-family:'Work Sans';}
+
+main{max-width:680px;margin:0 auto;padding:18px 16px 60px;}
+
+/* ===== OPs EM PRODUÇÃO AGORA ===== */
+.painel-op-agora{
+  background:var(--branco);color:var(--cinza-900);
+  border:2px solid #FFD966;border-radius:14px;
+  padding:16px 18px;margin-bottom:18px;box-shadow:var(--sombra);
+}
+.op-agora-titulo{
+  display:flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;
+  color:#7A5B00;margin-bottom:12px;padding-bottom:10px;
+  border-bottom:2px solid #FFF3CD;font-family:'Work Sans';
+}
+.op-agora-titulo .ponto{width:8px;height:8px;border-radius:50%;background:var(--vermelho);animation:pulso 2s infinite;}
+@keyframes pulso{0%,100%{opacity:1;}50%{opacity:.4;}}
+.etapa-grupo{margin-bottom:14px;}
+.etapa-grupo:last-child{margin-bottom:0;}
+.etapa-grupo-titulo{
+  display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.04em;color:var(--cinza-700);
+  margin-bottom:7px;font-family:'Work Sans';
+}
+.etapa-grupo-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+@media(max-width:420px){.etapa-grupo-cards{grid-template-columns:1fr;}}
+.op-card-btn{
+  border:none;border-radius:10px;padding:10px 12px;text-align:left;cursor:pointer;
+  color:#fff;transition:.15s;font-family:'Work Sans';box-shadow:0 1px 3px rgba(0,0,0,.15);
+}
+.op-card-btn:hover{transform:translateY(-2px);box-shadow:0 4px 8px rgba(0,0,0,.2);}
+.op-card-btn .op-num{display:block;font-weight:800;font-size:13.5px;margin-bottom:2px;}
+.op-card-btn .op-desc{display:block;font-size:11px;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.sem-ops{text-align:center;font-size:12.5px;color:var(--cinza-500);padding:10px;font-family:'Work Sans';}
+
+/* ===== LOCALIZAR OP ===== */
+.localizar-op{
+  background:var(--branco);border:1px solid var(--cinza-300);border-radius:14px;
+  padding:16px;margin-bottom:16px;box-shadow:var(--sombra);
+}
+.localizar-titulo{font-size:14px;font-weight:600;margin-bottom:10px;color:var(--verde-p-esc);}
+.toggle-modo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
+.toggle-btn{
+  border:1.5px solid var(--verde-p);border-radius:9px;padding:10px;
+  background:transparent;color:var(--verde-p);font-family:'Work Sans';font-weight:700;font-size:13px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:.15s;
+}
+.toggle-btn.ativo{background:var(--verde-p);color:#fff;border-color:var(--verde-p);}
+
+/* ===== CAMPOS ===== */
+select,input,textarea{
+  width:100%;background:var(--branco);border:1.5px solid var(--cinza-300);border-radius:8px;
+  color:var(--cinza-900);padding:10px 12px;font-size:14.5px;font-family:'Work Sans';
+}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--verde-p);box-shadow:0 0 0 3px rgba(46,95,163,.15);}
+select:disabled,input:disabled,textarea:disabled{background:var(--cinza-100);opacity:.65;cursor:not-allowed;}
+input[readonly]{background:var(--cinza-100);color:var(--cinza-700);}
+
+.op-info{
+  margin-top:10px;padding:10px 12px;background:var(--verde-p-bg);border:1px solid var(--verde-p);border-radius:8px;
+  display:none;
+}
+.op-info.ativo{display:block;}
+.op-info .op-tag{font-size:14px;font-weight:700;color:var(--verde-p-esc);}
+.op-info .op-desc{font-size:12.5px;color:var(--cinza-700);margin-top:2px;font-family:'Work Sans';}
+
+fieldset{
+  border:1px solid var(--cinza-300);border-radius:14px;padding:16px;margin-bottom:16px;
+  background:var(--branco);box-shadow:var(--sombra);
+}
+fieldset[disabled]{opacity:.55;}
+legend{
+  font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;
+  color:var(--verde-p-esc);padding:0 8px;
+}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.grade-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+@media(max-width:480px){.grade,.grade-3{grid-template-columns:1fr;}}
+.campo{margin-bottom:12px;}
+.campo:last-child{margin-bottom:0;}
+.campo label{font-size:11.5px;text-transform:uppercase;letter-spacing:.3px;color:var(--cinza-500);display:block;margin-bottom:5px;font-weight:700;}
+.campo .unidade-inline{display:flex;gap:8px;}
+.campo .unidade-inline input:first-child{flex:2;}
+.campo .unidade-inline input:last-child{flex:1;}
+.campo-nota{font-size:10.5px;color:var(--cinza-500);margin-top:5px;line-height:1.4;}
+
+.btn-enviar{
+  width:100%;background:linear-gradient(120deg,var(--verde-p),var(--verde-p-esc));color:#fff;border:none;border-radius:10px;
+  padding:14px;font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;
+  cursor:pointer;box-shadow:0 2px 8px rgba(31,56,100,.3);transition:.15s;font-family:'Fraunces';
+}
+.btn-enviar:hover{filter:brightness(1.08);transform:translateY(-1px);}
+.btn-enviar:disabled{background:var(--cinza-500);opacity:.6;cursor:not-allowed;transform:none;filter:none;box-shadow:none;}
+
+/* ── Apontamento do dia × concluir etapa (30/11/2026, mesmo modelo da Braga/Monster) ── */
+.btn-enviar.btn-dia{background:linear-gradient(120deg,#1E7A3C,#155A2B);font-size:16px;padding:16px;}
+.hint-dia{text-align:center;font-size:11.5px;color:var(--cinza-500);margin-top:6px;font-family:'Work Sans';}
+.zona-concluir{margin-top:18px;padding:12px;border:1.5px dashed var(--vermelho);border-radius:10px;background:#FFF6F6;}
+.zona-concluir .zona-titulo{font-size:11.5px;font-weight:800;color:var(--vermelho);text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px;font-family:'Work Sans';}
+.zona-concluir .zona-hint{font-size:11.5px;color:#7A2E2E;margin-bottom:9px;line-height:1.45;font-family:'Work Sans';}
+.btn-concluir{width:100%;background:#fff;color:var(--vermelho);border:1.5px solid var(--vermelho);border-radius:10px;padding:11px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:'Work Sans';}
+.btn-concluir:hover{background:var(--vermelho);color:#fff;}
+.btn-concluir:disabled{background:#eee;color:#999;border-color:#ccc;cursor:not-allowed;}
+.acumulado-op{display:none;margin-top:10px;}
+.acumulado-op.ativo{display:block;}
+.acumulado-txt{font-size:12px;font-weight:700;color:var(--verde-p-esc);font-family:'Work Sans';}
+.acumulado-barra{background:#fff;border:1px solid var(--cinza-300);border-radius:6px;height:9px;overflow:hidden;margin-top:4px;}
+.acumulado-fill{background:var(--verde-p);height:100%;transition:width .3s;}
+.historico-dia{margin-top:8px;font-size:11.5px;font-family:'Work Sans';}
+.historico-dia table{width:100%;border-collapse:collapse;}
+.historico-dia th,.historico-dia td{padding:3px 5px;text-align:left;border-bottom:1px solid var(--cinza-300);}
+.historico-dia th{color:var(--cinza-500);font-weight:700;}
+
+.oee-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px;}
+@media(max-width:480px){.oee-grid{grid-template-columns:1fr 1fr;}}
+.oee-item{background:var(--cinza-100);border:1px solid var(--cinza-300);border-radius:8px;padding:8px 6px;text-align:center;}
+.oee-item .lbl{font-size:10px;text-transform:uppercase;letter-spacing:.03em;color:var(--cinza-500);margin-bottom:4px;font-family:'Work Sans';}
+.oee-item .val{font-size:15px;font-weight:800;font-family:'Fraunces';}
+.oee-item .val.c-neutro{color:var(--cinza-700);}
+.oee-item .val.c-verde{color:var(--verde);}
+.oee-item .val.c-amarelo{color:var(--ambar);}
+.oee-item .val.c-vermelho{color:var(--vermelho);}
+
+.calc-box{
+  background:var(--verde-p-bg);border:1.5px solid var(--verde-p);border-radius:8px;
+  padding:10px 13px;font-size:13px;color:var(--verde-p-esc);font-weight:700;
+  min-height:40px;display:flex;align-items:center;font-family:'Work Sans';
+}
+
+.btn-parada{
+  width:100%;background:var(--vermelho);color:#fff;border:none;border-radius:10px;
+  padding:12px;font-size:13.5px;font-weight:800;cursor:pointer;margin-top:6px;
+  display:flex;align-items:center;justify-content:center;gap:8px;transition:.15s;
+  text-transform:uppercase;letter-spacing:.2px;font-family:'Work Sans';
+}
+.btn-parada:hover{filter:brightness(1.1);}
+.btn-parada:disabled{opacity:.6;cursor:not-allowed;}
+.btn-parada-nota{font-size:10.5px;color:var(--cinza-500);margin-top:6px;text-align:center;font-style:italic;}
+
+.status-msg{
+  text-align:center;font-size:13px;font-weight:700;padding:12px;border-radius:8px;margin-top:14px;display:none;
+}
+.status-msg.ok{display:block;background:var(--verde-bg);color:var(--verde);border:2px solid var(--verde);}
+.status-msg.erro{display:block;background:var(--vermelho-bg);color:var(--vermelho);border:2px solid var(--vermelho);}
+.status-msg.carregando{display:block;background:var(--verde-p-bg);color:var(--verde-p-esc);border:1px solid var(--verde-p);}
+
+.colab-select{
+  display:flex;flex-wrap:wrap;gap:7px 14px;
+  padding:10px 12px;background:var(--cinza-100);border:1.5px solid var(--cinza-300);border-radius:8px;
+}
+.colab-item{
+  display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--cinza-900);
+  font-family:'Work Sans';cursor:pointer;user-select:none;
+}
+.colab-item input[type="checkbox"]{width:auto;accent-color:var(--verde-p);cursor:pointer;}
+.colab-outro{border-left:1px dashed var(--cinza-300);padding-left:12px;}
+#outroColaborador, #outroMaquina{margin-top:8px;}
+
+/* ===== CALENDÁRIO DO FRACIONAMENTO / PESAGEM ===== */
+.calendario-frac{
+  background:var(--branco);border:2px solid var(--verde-p);border-radius:14px;
+  padding:16px 18px;margin-bottom:18px;box-shadow:var(--sombra);
+}
+.cal-titulo{font-size:14px;font-weight:600;color:var(--verde-p-esc);margin-bottom:4px;}
+.cal-titulo .cal-semana{font-family:'Work Sans';font-size:11.5px;font-weight:600;color:var(--cinza-500);margin-left:4px;}
+.cal-nota{font-size:11.5px;color:var(--cinza-500);line-height:1.45;margin-bottom:12px;font-family:'Work Sans';}
+.cal-dias{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:4px;}
+.cal-dia{
+  border:1.5px solid var(--cinza-300);border-radius:10px;background:var(--branco);
+  padding:9px 4px 8px;text-align:center;cursor:pointer;font-family:'Work Sans';color:var(--cinza-900);
+  display:flex;flex-direction:column;align-items:center;gap:2px;transition:.15s;min-width:0;
+}
+.cal-dia:hover:not(:disabled){border-color:var(--verde-p);}
+.cal-dia:focus-visible{outline:3px solid rgba(15,168,149,.35);outline-offset:1px;}
+.cal-dia .dia-sem{font-size:12px;font-weight:800;letter-spacing:.04em;}
+.cal-dia .dia-num{font-size:11px;color:var(--cinza-500);}
+.cal-dia .dia-estado{font-size:10px;font-weight:700;margin-top:3px;line-height:1.2;}
+.cal-dia.trabalhado{background:var(--verde-p);border-color:var(--verde-p);color:#fff;}
+.cal-dia.trabalhado .dia-num{color:#E6FBF7;}
+.cal-dia.auto{background:var(--verde-p-bg);border-color:var(--verde-p);color:var(--verde-p-esc);cursor:default;}
+.cal-dia.nao-trabalhado .dia-estado{color:var(--cinza-500);}
+.cal-dia.hoje{box-shadow:0 0 0 2px #FFD966;}
+.cal-dia:disabled{cursor:not-allowed;}
+.cal-dia.futuro{opacity:.45;}
+.cal-status{font-size:12px;font-weight:700;margin-top:10px;min-height:16px;font-family:'Work Sans';}
+.cal-status.ok{color:var(--verde);}
+.cal-status.erro{color:var(--vermelho);}
+.cal-status.carregando{color:var(--verde-p-esc);}
+@media(max-width:380px){.cal-dia .dia-estado{font-size:9px;}}
+
+/* ===== MODAL DE DECISÃO DE FLUXO (Hall · Líquidos) ===== */
+.overlay-fluxo{position:fixed;inset:0;background:rgba(15,25,20,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:300;}
+.overlay-fluxo.ativo{display:flex;}
+.modal-fluxo{background:var(--branco);border-radius:16px;max-width:420px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3);overflow:hidden;}
+.fluxo-topo{padding:18px 20px 4px;}
+.fluxo-topo .op-tag{font-size:15px;font-weight:700;color:var(--verde-p-esc);}
+.fluxo-topo .op-desc{font-size:12.5px;color:var(--cinza-700);margin-top:2px;font-family:'Work Sans';}
+.fluxo-pergunta{padding:12px 20px 4px;font-size:13.5px;font-weight:700;color:var(--cinza-900);font-family:'Work Sans';}
+.fluxo-opcoes{display:flex;flex-direction:column;gap:10px;padding:14px 20px 20px;}
+.fluxo-btn{
+  border:1.5px solid var(--cinza-300);border-radius:10px;padding:12px 14px;text-align:left;
+  background:var(--branco);cursor:pointer;transition:.15s;font-family:'Work Sans';
+}
+.fluxo-btn:hover{border-color:var(--verde-p);background:var(--verde-p-bg);}
+.fluxo-btn .titulo{display:block;font-weight:800;font-size:13.5px;color:var(--cinza-900);margin-bottom:2px;}
+.fluxo-btn .desc{display:block;font-size:11.5px;color:var(--cinza-500);}
+.fluxo-btn.normal .titulo{color:var(--roxo);}
+.fluxo-btn.direto .titulo{color:var(--teal);}
+.fluxo-cancelar{background:none;border:none;color:var(--cinza-500);font-size:12px;text-decoration:underline;cursor:pointer;width:100%;padding:0 20px 16px;text-align:center;font-family:'Work Sans';}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="selo">🌿</div>
+  <div>
+    <h1>Registro de Produção — Líquidos (Supra)</h1>
+    <p>Fracionamento → Separação → Pesagem → Mistura em Tanques → Envase → Rotulagem → Embalagem</p>
+  </div>
+</header>
+
+<main>
+
+  <!-- OPs EM PRODUÇÃO AGORA -->
+  <div class="painel-op-agora" id="painelOpAgora">
+    <div class="op-agora-titulo"><span class="ponto"></span>OPs em produção agora — toque para continuar o apontamento</div>
+    <div id="gruposEtapas"><div class="sem-ops">Carregando...</div></div>
+  </div>
+
+  <!-- CALENDÁRIO DO FRACIONAMENTO / PESAGEM (semana atual) -->
+  <div class="calendario-frac" id="calendarioFrac">
+    <div class="cal-titulo">📅 Dias trabalhados — Fracionamento / Pesagem <span class="cal-semana" id="calSemana"></span></div>
+    <div class="cal-nota">Líder/supervisor: toque nos dias em que a operação trabalhou nesta semana. Só esses dias entram no cálculo de ociosidade do setor. Dias com apontamento já contam automaticamente.</div>
+    <div class="campo">
+      <label for="calLider">Líder / Supervisor</label>
+      <input type="text" id="calLider" placeholder="Seu nome" autocomplete="name">
+    </div>
+    <div class="cal-dias" id="calDias"><div class="sem-ops" style="grid-column:1/-1;">Carregando...</div></div>
+    <div class="cal-status" id="calStatus" role="status"></div>
+  </div>
+
+  <!-- LOCALIZAR OP -->
+  <div class="localizar-op">
+    <div class="localizar-titulo">Localizar OP</div>
+    <div class="toggle-modo">
+      <button type="button" class="toggle-btn ativo" id="btnModoSelecionar" onclick="setModo('selecionar')">📋 Selecionar</button>
+      <button type="button" class="toggle-btn" id="btnModoDigitar" onclick="setModo('digitar')">⌨️ Digitar Nº</button>
+    </div>
+    <select id="selOP" onchange="selecionarOP(this.value)"></select>
+    <input type="text" id="inputOPManual" placeholder="Digite o número da OP" style="display:none;" oninput="digitarOPManual(this.value)">
+    <div class="op-info" id="opInfo">
+      <div class="op-tag" id="opInfoNum"></div>
+      <div class="op-desc" id="opInfoDesc"></div>
+    </div>
+    <div class="acumulado-op" id="acumuladoOP">
+      <div class="acumulado-txt" id="acumuladoTxt"></div>
+      <div class="acumulado-barra"><div class="acumulado-fill" id="acumuladoFill" style="width:0%"></div></div>
+      <div class="historico-dia" id="historicoDia"></div>
+    </div>
+  </div>
+
+  <form id="formRegistro">
+    <fieldset id="fsIdent" disabled>
+      <legend>1. Identificação</legend>
+      <div class="grade">
+        <div class="campo">
+          <label for="data">Data da produção</label>
+          <input type="date" id="data" required>
+        </div>
+        <div class="campo">
+          <label for="turno">Turno</label>
+          <select id="turno" required>
+            <option value="">Selecione...</option>
+            <option>1º Turno</option>
+            <option>2º Turno</option>
+            <option>3º Turno</option>
+            <option>Adm</option>
+          </select>
+        </div>
+      </div>
+      <div class="grade">
+        <div class="campo">
+          <label for="numOP">Nº da OP</label>
+          <input type="text" id="numOP" readonly>
+        </div>
+        <div class="campo">
+          <label for="etapaSelect">Etapa</label>
+          <select id="etapaSelect" style="display:none;"></select>
+          <input type="text" id="etapaReadonly" readonly>
+          <div class="campo-nota" id="etapaNota" style="display:none;">Escolha o nome que se aplica a este produto.</div>
+        </div>
+      </div>
+      <div class="grade" id="campoDestinoEnvase" style="display:none;">
+        <div class="campo">
+          <label for="destinoEnvase">Após o Envase, esta OP segue para:</label>
+          <select id="destinoEnvase">
+            <option value="">Selecione...</option>
+            <option value="Rotulagem">Rotulagem</option>
+            <option value="Embalagem">Embalagem (pula Rotulagem)</option>
+          </select>
+          <div class="campo-nota">Só é usado ao <b>concluir</b> o Envase. Nem todo produto passa por Rotulagem — confirme com o supervisor.</div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset id="fsProduto" disabled>
+      <legend>2. Produto</legend>
+      <div class="grade">
+        <div class="campo">
+          <label for="codigo">Código</label>
+          <input type="text" id="codigo" readonly>
+        </div>
+        <div class="campo">
+          <label for="nomeProduto">Nome do Produto</label>
+          <input type="text" id="nomeProduto" readonly>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset id="fsExecucao" disabled>
+      <legend>3. Execução</legend>
+      <div class="campo">
+        <label>Operador(es) / Colaborador(es)</label>
+        <div class="colab-select" id="colaboradoresBox"></div>
+        <input type="hidden" id="operador">
+      </div>
+      <div class="grade">
+        <div class="campo">
+          <label for="maquinaSelect">Máquina / Linha</label>
+          <select id="maquinaSelect"></select>
+          <input type="text" id="outroMaquina" placeholder="Digite a máquina..." style="display:none;" oninput="atualizarMaquinaHidden()">
+          <input type="hidden" id="maquina">
+        </div>
+        <div class="campo">
+          <label for="metaHora">Meta/h <span style="color:var(--vermelho);">*</span></label>
+          <input type="number" id="metaHora" min="1" step="any" required oninput="calcOEE()" onchange="calcOEE()" placeholder="Unidades por hora">
+          <div class="campo-nota">Quantas unidades a máquina/equipe deveria produzir por hora (cronoanálise). Obrigatória: é a base da Performance no OEE.</div>
+        </div>
+      </div>
+      <div class="grade-3">
+        <div class="campo">
+          <label for="horaInicio">Início</label>
+          <input type="time" id="horaInicio" required oninput="recalcularTempo(); calcOEE();">
+        </div>
+        <div class="campo">
+          <label for="horaTermino">Término</label>
+          <input type="time" id="horaTermino" required oninput="recalcularTempo(); calcOEE();">
+        </div>
+        <div class="campo">
+          <label for="tempoParada">Parada (min)</label>
+          <input type="number" id="tempoParada" min="0" value="0" onchange="calcOEE()">
+        </div>
+      </div>
+      <div class="campo">
+        <label>Tempo Real (calculado)</label>
+        <div class="calc-box" id="tempoRealDisplay">⏱ Preencha os horários</div>
+      </div>
+      <div class="campo">
+        <label for="motivoParada">Motivo da parada (se houver)</label>
+        <select id="motivoParada" onchange="toggleOutroParada(); calcOEE();">
+          <option value="">Sem parada</option>
+          <option>Manutenção</option>
+          <option>Falta de insumo</option>
+          <option>Setup / Troca</option>
+          <option>Limpeza de linha</option>
+          <option>CQ</option>
+          <option>Outro</option>
+        </select>
+      </div>
+      <div class="campo" id="campoOutroParada" style="display:none;">
+        <label for="outroMotivoParada">Descreva o motivo</label>
+        <input type="text" id="outroMotivoParada" placeholder="Descreva o motivo da parada...">
+      </div>
+      <button type="button" class="btn-parada" id="btnSinalizarParada" onclick="sinalizarParadaAgora()">
+        🚨 Sinalizar Parada Agora (sem concluir a etapa)
+      </button>
+      <div class="btn-parada-nota">Avisa o painel em tempo real. Some automaticamente quando o apontamento for registrado.</div>
+      <div class="campo">
+        <label for="qtdPlanejada">Qtde planejada</label>
+        <input type="number" id="qtdPlanejada" min="0" onchange="calcOEE()">
+      </div>
+      <div class="grade">
+        <div class="campo">
+          <label>Produzido</label>
+          <div class="unidade-inline">
+            <input type="number" id="produzido" min="0" required onchange="calcOEE()">
+            <input type="text" id="unidProduzida" value="UN">
+          </div>
+        </div>
+        <div class="campo">
+          <label>Refugo</label>
+          <div class="unidade-inline">
+            <input type="number" id="refugo" min="0" value="0" onchange="calcOEE()">
+            <input type="text" id="unidRefugo" value="UN">
+          </div>
+        </div>
+      </div>
+      <div class="grade">
+        <div class="campo">
+          <label>Retrabalho</label>
+          <div class="unidade-inline">
+            <input type="number" id="retrabalho" min="0" value="0" onchange="calcOEE()">
+            <input type="text" id="unidRetrabalho" value="UN">
+          </div>
+        </div>
+        <div class="campo">
+          <label>Perda de processo</label>
+          <div class="unidade-inline">
+            <input type="number" id="perdaProcesso" min="0" value="0">
+            <input type="text" id="unidPerda" value="UN">
+          </div>
+        </div>
+      </div>
+      <div class="campo">
+        <label for="obs">Observações</label>
+        <textarea id="obs" rows="2" placeholder="Opcional"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset id="fsOEE" disabled>
+      <legend>4. OEE da Etapa</legend>
+      <div class="oee-grid">
+        <div class="oee-item"><div class="lbl">Disponib. (D)</div><div class="val c-neutro" id="oeeD">–</div></div>
+        <div class="oee-item"><div class="lbl">Performance (P)</div><div class="val c-neutro" id="oeeP">–</div></div>
+        <div class="oee-item"><div class="lbl">Qualidade (Q)</div><div class="val c-neutro" id="oeeQ">–</div></div>
+        <div class="oee-item"><div class="lbl">OEE</div><div class="val c-neutro" id="oeeV">–</div></div>
+      </div>
+      <div class="campo-nota">Calculado automaticamente conforme você preenche Início/Término, Parada, Meta/h, Produzido, Refugo e Retrabalho.</div>
+    </fieldset>
+
+    <button type="button" class="btn-enviar btn-dia" id="btnEnviar" disabled onclick="registrar(false)">💾 Registrar Apontamento do Dia</button>
+    <div class="hint-dia" id="hintDia">A OP continua na etapa atual. Use este botão em todos os dias de produção.</div>
+
+    <div class="zona-concluir">
+      <div class="zona-titulo">⚠️ Concluir a etapa (só no último dia)</div>
+      <div class="zona-hint" id="hintConcluir">Grava o apontamento de hoje <b>e encerra a etapa</b>. Não use se ainda houver produção desta etapa amanhã.</div>
+      <button type="button" class="btn-concluir" id="btnConcluir" disabled onclick="registrar(true)">✅ Concluir etapa</button>
+    </div>
+    <div class="status-msg" id="statusMsg"></div>
+  </form>
+
+</main>
+
+<!-- MODAL: decisão de fluxo para OPs do Hall · Líquidos -->
+<div class="overlay-fluxo" id="overlayFluxo">
+  <div class="modal-fluxo">
+    <div class="fluxo-topo">
+      <div class="op-tag" id="fluxoOpTag"></div>
+      <div class="op-desc" id="fluxoOpDesc"></div>
+    </div>
+    <div class="fluxo-pergunta">Como esta OP deve começar?</div>
+    <div class="fluxo-opcoes">
+      <button type="button" class="fluxo-btn normal" onclick="confirmarFluxoOP('Mistura em Tanques')">
+        <span class="titulo">▶ Fluxo Normal</span>
+        <span class="desc">Começa em Mistura em Tanques, como de costume.</span>
+      </button>
+      <button type="button" class="fluxo-btn direto" onclick="confirmarFluxoOP('Envase')">
+        <span class="titulo">⏩ Direto para Envase</span>
+        <span class="desc">Pula a Mistura em Tanques e começa direto no Envase.</span>
+      </button>
+    </div>
+    <button type="button" class="fluxo-cancelar" onclick="fecharDecisaoFluxo()">Cancelar</button>
+  </div>
+</div>
+
+<script>
+const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbxlmYUWNLX0gtiV3dAfPw1G1vZt9IVru_0cZhg9o_QP-OUmmFMFTQqg7vPGK5f_GSw4/exec';
+
+let hall = [], emProducao = [], finalizadas = [];
+let etapasGrupos = [
+  ['Fracionamento','Separação','Pesagem'],
+  ['Mistura em Tanques'],
+  ['Envase'],
+  ['Rotulagem'],
+  ['Embalagem']
+];
+let opAtual = null;
+let modoAtual = 'selecionar';
+let ultimoOEE = { d: null, p: null, q: null, oee: null };
+
+/* ── Colaboradores e máquinas por GRUPO de etapa (mesmos índices de etapasGrupos) ──
+   Índice 2 (Envase) não tem lista de colaboradores definida — campo fica livre. */
+const DADOS_ETAPA = {
+  0: { // Fracionamento / Separação / Pesagem
+    colaboradores: ['Murilo','Lucas Terra'],
+    maquinas: ['Balança 1','Balança 2','Balança 3']
+  },
+  1: { // Mistura em Tanques
+    colaboradores: ['Murilo','Lucas'],
+    maquinas: ['Tanque 4 (2.200L)','Tanque 3 (700L)','Tanque 2 (300L)','Tanque 1 (100L)']
+  },
+  2: { // Envase
+    colaboradores: ['Rafaela','Tatiane','Daniele','Kássia','Ana Paula'],
+    maquinas: ['Envasadora 04','Envasadora 02','Envasadora 0134','Semi-automática','Envasadora 0356','Automática','Flaconeteira 10ml','Flaconeteira 20ml']
+  },
+  3: { // Rotulagem
+    colaboradores: ['Maria','Marlene'],
+    maquinas: ['Rotulador 0125','Rotulador 0143 (manual)']
+  },
+  4: { // Embalagem — agora por tamanho de equipe, não por nome
+    colaboradores: ['1 pessoa','Equipe com 2 pessoas','Equipe com 3 pessoas','Equipe com 4 pessoas','Equipe com 5 pessoas','Equipe acima de 5 pessoas'],
+    maquinas: ['Embaladora 125']
+  }
+};
+
+/* ── Subgrupo que identifica uma OP de Pré-Mistura no campo "familia" do Hall ──
+   Só essas OPs entram na etapa Fracionamento; as demais (Líquidos) o operador
+   decide no momento (ver decisão de fluxo abaixo): Mistura em Tanques (padrão)
+   ou direto para Envase. */
+const SUBGRUPO_HALL_PREMISTURAS = 'Pré Misturas Produzidas';
+function normalizarTxtLocal(v){ return String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim(); }
+function ehPremisturaLocal(op){ return normalizarTxtLocal(op.familia) === normalizarTxtLocal(SUBGRUPO_HALL_PREMISTURAS); }
+function etapaInicialPorFamilia(op){
+  const ehPremistura = ehPremisturaLocal(op);
+  if(ehPremistura) return etapasGrupos[0][0];               // Pré-Mistura → Fracionamento (única etapa do fluxo dela)
+  return etapasGrupos[1] ? etapasGrupos[1][0] : etapasGrupos[0][0]; // Líquidos → Mistura em Tanques (padrão do fluxo normal)
+}
+
+/* ══════════════════════════════════════════════════════════
+   DECISÃO DE FLUXO (Hall · Líquidos): Fluxo Normal (Mistura em
+   Tanques) ou Direto para Envase. Só aparece pra OPs de Líquidos
+   vindas do Hall — Pré-Misturas seguem direto pro Fracionamento,
+   sem essa pergunta.
+   ══════════════════════════════════════════════════════════ */
+let opHallPendente = null; // OP do Hall aguardando a decisão de fluxo
+
+function abrirDecisaoFluxo(opHall){
+  opHallPendente = opHall;
+  document.getElementById('fluxoOpTag').textContent = 'OP ' + opHall.op;
+  document.getElementById('fluxoOpDesc').textContent = opHall.descricao || '(sem descrição)';
+  document.getElementById('overlayFluxo').classList.add('ativo');
+}
+function fecharDecisaoFluxo(){
+  opHallPendente = null;
+  document.getElementById('overlayFluxo').classList.remove('ativo');
+  // Se nada foi selecionado ainda, limpa a seleção de OP (evita ficar "preso")
+  if(!opAtual){
+    document.getElementById('selOP').value = '';
+    document.getElementById('inputOPManual').value = '';
+  }
+}
+function confirmarFluxoOP(destino){
+  const opHall = opHallPendente;
+  document.getElementById('overlayFluxo').classList.remove('ativo');
+  if(!opHall) return;
+  preencherCamposOP(Object.assign({}, opHall, { etapa: destino }));
+  iniciarProducaoSeNecessario(opHall, destino);
+  opHallPendente = null;
+}
+
+/* ── Mostra/esconde o campo de texto livre quando o motivo é "Outro" ── */
+function toggleOutroParada(){
+  const sel = document.getElementById('motivoParada').value;
+  document.getElementById('campoOutroParada').style.display = sel === 'Outro' ? 'block' : 'none';
+}
+
+/* ── Sinaliza uma parada ativa sem concluir a etapa nem enviar o apontamento completo ──
+   Grava só o motivo + horário no backend; o painel/TV pode exibir em tempo real.
+   É resetado automaticamente assim que a OP avançar de etapa (ver Apps Script). */
+async function sinalizarParadaAgora(){
+  if(!opAtual) return;
+  const sel = document.getElementById('motivoParada').value;
+  if(!sel){ alert('Selecione o motivo da parada antes de sinalizar.'); return; }
+  let motivo = sel;
+  if(sel === 'Outro'){
+    motivo = document.getElementById('outroMotivoParada').value.trim();
+    if(!motivo){ alert('Descreva o motivo da parada.'); document.getElementById('outroMotivoParada').focus(); return; }
+  }
+  const btn = document.getElementById('btnSinalizarParada');
+  btn.disabled = true;
+  const textoOriginal = btn.textContent;
+  btn.textContent = '⏳ Enviando...';
+  try{
+    await fetch(SHEETS_URL, {
+      method:'POST', mode:'no-cors',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ acao:'registrar_parada', op: opAtual.op, motivo_parada: motivo })
+    });
+    alert(`Parada sinalizada para a OP ${opAtual.op}. O painel será atualizado em tempo real.`);
+  }catch(e){
+    console.error(e);
+    alert('Erro ao sinalizar a parada. Verifique a conexão e tente novamente.');
+  }finally{
+    btn.disabled = false;
+    btn.textContent = textoOriginal;
+  }
+}
+
+/* ── OEE = Disponibilidade × Performance × Qualidade (corrigido em 30/11/2026) ──
+   Tempo bruto  = Término − Início (min)        Tempo operando = bruto − parada
+   D = tempo operando / tempo bruto
+   P = produzido / (Meta/h × tempo operando em horas)   ← antes estava invertido
+   Q = (produzido − refugo − retrabalho) / produzido     ← antes dividia pela Qtde planejada
+   Meta/h é obrigatória: sem ela não existe Performance nem OEE. */
+function calcOEE(){
+  const tr  = recalcularTempo(); // minutos brutos entre Início e Término
+  const par = Number(document.getElementById('tempoParada').value) || 0;
+  const met = Number(document.getElementById('metaHora').value) || 0;
+  const qtd = Number(document.getElementById('produzido').value) || 0;
+  const ref = Number(document.getElementById('refugo').value) || 0;
+  const ret = Number(document.getElementById('retrabalho').value) || 0;
+
+  if(tr === null || tr <= 0 || qtd <= 0){
+    ultimoOEE = { d: null, p: null, q: null, oee: null };
+    ['oeeD','oeeP','oeeQ','oeeV'].forEach(id => setOEEVal(id, null));
+    return;
+  }
+
+  const operando = Math.max(tr - par, 0);
+  const D = Math.min(Math.max(operando / tr, 0), 1);
+  const P = (met > 0 && operando > 0) ? Math.min(qtd / (met * operando / 60), 1) : null;
+  const Q = Math.min(Math.max((qtd - ref - ret) / qtd, 0), 1);
+  const oee = P !== null ? D * P * Q : null;
+
+  ultimoOEE = { d: D, p: P, q: Q, oee: oee };
+  setOEEVal('oeeD', D);
+  setOEEVal('oeeP', P);
+  setOEEVal('oeeQ', Q);
+  setOEEVal('oeeV', oee);
+}
+function setOEEVal(id, val){
+  const el = document.getElementById(id);
+  if(val === null || isNaN(val)){ el.textContent = 's/d'; el.className = 'val c-neutro'; return; }
+  el.textContent = (val*100).toFixed(1) + '%';
+  el.className = 'val ' + (val >= 0.75 ? 'c-verde' : val >= 0.6 ? 'c-amarelo' : 'c-vermelho');
+}
+
+function escapeHtml(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* ── Helpers de etapa em grupos (mesma lógica do Apps Script) ── */
+function indiceDoGrupo(etapaAtual){
+  for(let i=0;i<etapasGrupos.length;i++){
+    if(etapasGrupos[i].includes(etapaAtual)) return i;
+  }
+  return -1;
+}
+function rotuloGrupo(grupoIdx){
+  // Nome de exibição do grupo (usa o primeiro nome da lista, ex: "Fracionamento" representa o grupo 1)
+  return etapasGrupos[grupoIdx] ? etapasGrupos[grupoIdx][0] : '';
+}
+
+/* ── Cores por etapa — uma cor por GRUPO, mesma paleta clara do CSS ── */
+const CORES_ETAPA = ['#0FA895','#7030A0','#2E6FA3','#C55A11','#375623'];
+function corDoGrupo(grupoIdx){
+  return CORES_ETAPA[grupoIdx >= 0 ? grupoIdx % CORES_ETAPA.length : 0];
+}
+
+/* ── Carregar dados ── */
+async function carregarDados(){
+  try{
+    const resp = await fetch(SHEETS_URL + '?t=' + Date.now(), { cache:'no-store' });
+    const data = await resp.json();
+    if(data.status !== 'ok') return;
+    hall = data.hall || [];
+    emProducao = data.emProducao || [];
+    finalizadas = data.finalizadas || [];
+    if(data.etapasGrupos && data.etapasGrupos.length) etapasGrupos = data.etapasGrupos;
+    renderGruposEtapas();
+    renderSelectOP();
+    // Enquanto um dia está sendo salvo, não sobrescreve a marcação na tela
+    if(!calSalvando){
+      calendarioFrac = data.calendarioFracionamento || null;
+      renderCalendarioFrac();
+    }
+  }catch(e){
+    console.error(e);
+    document.getElementById('gruposEtapas').innerHTML = '<div class="sem-ops">⚠️ Sem conexão</div>';
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   CALENDÁRIO DO FRACIONAMENTO / PESAGEM (semana atual, SEG a SEX)
+   O líder marca os dias em que a operação trabalhou. Dias com
+   apontamento de Fracionamento/Separação/Pesagem contam sozinhos
+   (não precisam de marcação). Dias futuros ficam bloqueados.
+   ══════════════════════════════════════════════════════════ */
+let calendarioFrac = null;
+let calSalvando = false;
+
+(function restaurarLider(){
+  try{ const n = localStorage.getItem('liderFracionamento'); if(n) document.getElementById('calLider').value = n; }catch(e){}
+})();
+
+function dataBRparaDate(s){
+  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(s||''));
+  return m ? new Date(+m[3], +m[2]-1, +m[1]) : null;
+}
+
+function renderCalendarioFrac(){
+  const box = document.getElementById('calDias');
+  const semanaEl = document.getElementById('calSemana');
+  if(!calendarioFrac || !calendarioFrac.semana || !calendarioFrac.semana.length){
+    semanaEl.textContent = '';
+    box.innerHTML = '<div class="sem-ops" style="grid-column:1/-1;">Calendário indisponível. Verifique se o Apps Script foi atualizado.</div>';
+    return;
+  }
+  const sem = calendarioFrac.semana;
+  semanaEl.textContent = `· semana de ${sem[0].data.slice(0,5)} a ${sem[sem.length-1].data.slice(0,5)}`;
+  const hoje = dataBRparaDate(calendarioFrac.hoje);
+  box.innerHTML = sem.map(d => {
+    const dt = dataBRparaDate(d.data);
+    const futuro = hoje && dt && dt > hoje;
+    const ehHoje = calendarioFrac.hoje === d.data;
+    let classe = 'nao-trabalhado', estado = 'Não marcado', desabilitado = futuro;
+    if(d.comLancamento){ classe = 'auto'; estado = 'Com apontamento'; desabilitado = true; }
+    else if(d.trabalhado){ classe = 'trabalhado'; estado = '✔ Trabalhado'; }
+    else if(d.marcado){ estado = 'Sem trabalho'; }
+    if(futuro) estado = '—';
+    const dica = d.comLancamento ? 'Já conta: há apontamento neste dia'
+      : futuro ? 'Dia ainda não chegou'
+      : (d.marcado && d.marcadoPor ? `Marcado por ${d.marcadoPor}` : 'Toque para marcar');
+    return `<button type="button" class="cal-dia ${classe}${ehHoje ? ' hoje' : ''}${futuro ? ' futuro' : ''}"
+        ${desabilitado ? 'disabled' : ''} aria-pressed="${d.trabalhado || d.comLancamento ? 'true' : 'false'}"
+        title="${escapeHtml(dica)}" onclick="alternarDiaFrac('${escapeHtml(d.data)}')">
+        <span class="dia-sem">${escapeHtml(d.rotulo)}</span>
+        <span class="dia-num">${escapeHtml(d.data.slice(0,5))}</span>
+        <span class="dia-estado">${escapeHtml(estado)}</span>
+      </button>`;
+  }).join('');
+}
+
+async function alternarDiaFrac(dataStr){
+  if(!calendarioFrac || calSalvando) return;
+  const status = document.getElementById('calStatus');
+  const liderEl = document.getElementById('calLider');
+  const lider = liderEl.value.trim();
+  if(!lider){
+    status.className = 'cal-status erro';
+    status.textContent = '⚠️ Informe o nome do líder/supervisor antes de marcar.';
+    liderEl.focus();
+    return;
+  }
+  try{ localStorage.setItem('liderFracionamento', lider); }catch(e){}
+  const dia = calendarioFrac.semana.find(d => d.data === dataStr);
+  if(!dia || dia.comLancamento) return;
+  const novoValor = !dia.trabalhado;
+
+  // Atualiza a tela na hora; o servidor confirma no próximo carregamento
+  dia.trabalhado = novoValor; dia.marcado = true; dia.marcadoPor = lider;
+  renderCalendarioFrac();
+  calSalvando = true;
+  status.className = 'cal-status carregando';
+  status.textContent = 'Salvando...';
+  try{
+    await fetch(SHEETS_URL, {
+      method:'POST', mode:'no-cors',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ acao:'marcar_dia_fracionamento', data: dataStr, trabalhado: novoValor, marcado_por: lider })
+    });
+    status.className = 'cal-status ok';
+    status.textContent = `✅ ${dia.rotulo} ${dataStr.slice(0,5)} salvo como ${novoValor ? 'trabalhado' : 'sem trabalho'}.`;
+  }catch(e){
+    console.error(e);
+    status.className = 'cal-status erro';
+    status.textContent = '⚠️ Erro ao salvar. Verifique a conexão e tente novamente.';
+  }finally{
+    calSalvando = false;
+    setTimeout(carregarDados, 1500);
+  }
+}
+
+/* ── Renderiza "OPs em produção agora", agrupadas por GRUPO de etapa ── */
+function renderGruposEtapas(){
+  const el = document.getElementById('gruposEtapas');
+  if(!emProducao.length){ el.innerHTML = '<div class="sem-ops">Nenhuma OP em produção no momento.</div>'; return; }
+
+  const porGrupo = etapasGrupos.map(() => []);
+  emProducao.forEach(o => {
+    let idx = indiceDoGrupo(o.etapa);
+    if(idx === -1) idx = 0;
+    porGrupo[idx].push(o);
+  });
+
+  let html = '';
+  etapasGrupos.forEach((opcoes, grupoIdx) => {
+    const lista = porGrupo[grupoIdx];
+    if(!lista.length) return;
+    const cor = corDoGrupo(grupoIdx);
+    const rotulo = rotuloGrupo(grupoIdx);
+    html += `<div class="etapa-grupo">
+      <div class="etapa-grupo-titulo" style="color:${cor};">● EM ${escapeHtml(rotulo.toUpperCase())} (${lista.length})</div>
+      <div class="etapa-grupo-cards">
+        ${lista.map(o => `
+          <button type="button" class="op-card-btn" style="background:${cor};" onclick="continuarApontamento('${escapeHtml(o.op)}')">
+            <span class="op-num">OP ${escapeHtml(o.op)}</span>
+            <span class="op-desc">${escapeHtml(o.descricao || '(sem descrição)')}</span>
+          </button>`).join('')}
+      </div>
+    </div>`;
+  });
+  el.innerHTML = html || '<div class="sem-ops">Nenhuma OP em produção no momento.</div>';
+}
+
+function renderSelectOP(){
+  const sel = document.getElementById('selOP');
+  // Inclui tanto OPs já em produção quanto OPs ainda no Hall (aguardando início)
+  const todas = emProducao.map(o => Object.assign({_origem:'producao'}, o))
+    .concat(hall.map(o => Object.assign({_origem:'hall'}, o)));
+  if(!todas.length){
+    sel.innerHTML = '<option value="">Nenhuma OP disponível</option>';
+    return;
+  }
+  sel.innerHTML = '<option value="">— Selecione uma OP —</option>' +
+    todas.map(o => `<option value="${escapeHtml(o.op)}">OP ${escapeHtml(o.op)} — ${escapeHtml(o.descricao||'')}${o._origem==='hall' ? ' (aguardando início)' : ''}</option>`).join('');
+}
+
+/* ── Migra a OP do Hall para Em_Producao no backend, se ainda não estiver lá ──
+   Chamado assim que o operador seleciona/digita uma OP que está só no Hall.
+   etapaInicial (opcional) manda ao backend a etapa escolhida na decisão de
+   fluxo (Mistura em Tanques ou Envase, direto); sem ela, o backend aplica
+   a regra padrão de sempre. */
+async function iniciarProducaoSeNecessario(op, etapaInicial){
+  const jaEmProducao = emProducao.some(o => String(o.op) === String(op.op));
+  if(jaEmProducao) return;
+  try{
+    const body = { acao:'iniciar_producao', op: op.op };
+    if(etapaInicial) body.etapa_inicial = etapaInicial;
+    await fetch(SHEETS_URL, {
+      method:'POST', mode:'no-cors',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(body)
+    });
+  }catch(e){ console.error('Falha ao iniciar produção da OP', op.op, e); }
+}
+
+/* ── Alternar modo Selecionar / Digitar ── */
+function setModo(modo){
+  modoAtual = modo;
+  document.getElementById('btnModoSelecionar').classList.toggle('ativo', modo === 'selecionar');
+  document.getElementById('btnModoDigitar').classList.toggle('ativo', modo === 'digitar');
+  document.getElementById('selOP').style.display = modo === 'selecionar' ? 'block' : 'none';
+  document.getElementById('inputOPManual').style.display = modo === 'digitar' ? 'block' : 'none';
+}
+
+/* ── Clique num card de "OP em produção agora" ── */
+function continuarApontamento(opNum){
+  setModo('selecionar');
+  document.getElementById('selOP').value = opNum;
+  selecionarOP(opNum);
+  document.getElementById('painelOpAgora').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function atualizarCampoEtapa(etapaAtual){
+  const grupoIdx = indiceDoGrupo(etapaAtual);
+  renderColaboradoresEMaquinas(grupoIdx >= 0 ? grupoIdx : 0);
+  const sel = document.getElementById('etapaSelect');
+  const ro = document.getElementById('etapaReadonly');
+  const nota = document.getElementById('etapaNota');
+  if(grupoIdx === 0){
+    // Grupo 1 tem múltiplos nomes possíveis — libera escolha
+    sel.innerHTML = etapasGrupos[0].map(op =>
+      `<option value="${escapeHtml(op)}" ${op===etapaAtual?'selected':''}>${escapeHtml(op)}</option>`).join('');
+    sel.style.display = 'block';
+    ro.style.display = 'none';
+    nota.style.display = 'block';
+  } else {
+    sel.style.display = 'none';
+    ro.style.display = 'block';
+    nota.style.display = 'none';
+    ro.value = etapaAtual || rotuloGrupo(Math.max(grupoIdx,0));
+  }
+
+  // Envase pode seguir pra Rotulagem OU pular direto pra Embalagem —
+  // pergunta obrigatória só aparece quando a etapa em execução é Envase.
+  const idxEnvase = etapasGrupos.findIndex(g => g.indexOf('Envase') !== -1);
+  const ehEnvase = idxEnvase !== -1 && grupoIdx === idxEnvase;
+  const campoDestino = document.getElementById('campoDestinoEnvase');
+  const selDestino = document.getElementById('destinoEnvase');
+  campoDestino.style.display = ehEnvase ? 'grid' : 'none';
+  selDestino.required = false; // 30/11/2026: só é exigido ao CONCLUIR o Envase (validado em registrar)
+  if(!ehEnvase) selDestino.value = '';
+}
+/* ── Colaboradores (checkboxes) e Máquinas (select) filtrados pela etapa ── */
+function renderColaboradoresEMaquinas(grupoIdx){
+  const dados = DADOS_ETAPA[grupoIdx] || { colaboradores: [], maquinas: [] };
+
+  // Colaboradores
+  const box = document.getElementById('colaboradoresBox');
+  if(dados.colaboradores.length){
+    box.innerHTML = dados.colaboradores.map(nome =>
+      `<label class="colab-item"><input type="checkbox" value="${escapeHtml(nome)}" onchange="atualizarOperadorHidden()"> ${escapeHtml(nome)}</label>`
+    ).join('') +
+    `<label class="colab-item colab-outro"><input type="checkbox" id="chkOutroColab" onchange="toggleOutroColaborador()"> Outro</label>` +
+    `<input type="text" id="outroColaborador" placeholder="Nome do colaborador..." style="display:none;width:100%;" oninput="atualizarOperadorHidden()">`;
+  } else {
+    // Sem lista cadastrada para esta etapa — campo livre
+    box.innerHTML = `<input type="text" id="outroColaborador" placeholder="Nome do(s) colaborador(es)..." style="width:100%;" oninput="atualizarOperadorHidden()">`;
+  }
+  atualizarOperadorHidden();
+
+  // Máquinas
+  const sel = document.getElementById('maquinaSelect');
+  sel.innerHTML = '<option value="">Selecione...</option>' +
+    dados.maquinas.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('') +
+    '<option value="Outro">Outro</option>';
+  sel.onchange = function(){
+    document.getElementById('outroMaquina').style.display = sel.value === 'Outro' ? 'block' : 'none';
+    atualizarMaquinaHidden();
+  };
+  document.getElementById('outroMaquina').style.display = 'none';
+  document.getElementById('outroMaquina').value = '';
+  atualizarMaquinaHidden();
+}
+
+function toggleOutroColaborador(){
+  const chk = document.getElementById('chkOutroColab');
+  const txt = document.getElementById('outroColaborador');
+  txt.style.display = chk.checked ? 'block' : 'none';
+  if(!chk.checked) txt.value = '';
+  atualizarOperadorHidden();
+}
+
+function atualizarOperadorHidden(){
+  const box = document.getElementById('colaboradoresBox');
+  const nomes = [];
+  box.querySelectorAll('input[type="checkbox"]:checked').forEach(chk => {
+    if(chk.id === 'chkOutroColab') return;
+    nomes.push(chk.value);
+  });
+  const outroTxt = document.getElementById('outroColaborador');
+  if(outroTxt && outroTxt.value.trim()) nomes.push(outroTxt.value.trim());
+  document.getElementById('operador').value = nomes.join(', ');
+}
+
+function atualizarMaquinaHidden(){
+  const sel = document.getElementById('maquinaSelect');
+  const outro = document.getElementById('outroMaquina');
+  document.getElementById('maquina').value = sel.value === 'Outro' ? outro.value.trim() : sel.value;
+}
+
+function etapaAtualDoFormulario(){
+  const sel = document.getElementById('etapaSelect');
+  if(sel.style.display !== 'none') return sel.value;
+  return document.getElementById('etapaReadonly').value;
+}
+
+function preencherCamposOP(op){
+  opAtual = op;
+  document.getElementById('opInfoNum').textContent = 'OP ' + op.op;
+  document.getElementById('opInfoDesc').textContent = op.descricao || '(sem descrição)';
+  document.getElementById('opInfo').classList.add('ativo');
+
+  document.getElementById('numOP').value = op.op;
+  atualizarCampoEtapa(op.etapa || etapasGrupos[0][0]);
+  document.getElementById('codigo').value = op.codProduto || '';
+  document.getElementById('nomeProduto').value = op.descricao || '';
+  document.getElementById('qtdPlanejada').value = op.qtde || '';
+  document.getElementById('data').value = new Date().toISOString().slice(0,10);
+  document.getElementById('motivoParada').value = '';
+  toggleOutroParada();
+  ultimoOEE = { d: null, p: null, q: null, oee: null };
+  ['oeeD','oeeP','oeeQ','oeeV'].forEach(id => setOEEVal(id, null));
+
+  ['fsIdent','fsProduto','fsExecucao','fsOEE'].forEach(id => document.getElementById(id).disabled = false);
+  habilitarBotoes(true);
+  rotularBotoes(op.etapa || etapasGrupos[0][0]);
+  renderAcumulado(op);
+}
+
+function limparCampos(){
+  opAtual = null;
+  document.getElementById('opInfo').classList.remove('ativo');
+  document.getElementById('tempoRealDisplay').textContent = '⏱ Preencha os horários';
+  ultimoOEE = { d: null, p: null, q: null, oee: null };
+  ['oeeD','oeeP','oeeQ','oeeV'].forEach(id => setOEEVal(id, null));
+  ['fsIdent','fsProduto','fsExecucao','fsOEE'].forEach(id => document.getElementById(id).disabled = true);
+  habilitarBotoes(false);
+  renderAcumulado(null);
+}
+
+function selecionarOP(opNum){
+  if(!opNum){ limparCampos(); return; }
+  const opProd = emProducao.find(o => String(o.op) === String(opNum));
+  if(opProd){ preencherCamposOP(opProd); return; }
+  const opHall = hall.find(o => String(o.op) === String(opNum));
+  if(!opHall) return;
+  // OP de Líquidos vinda do Hall: pergunta o fluxo antes de iniciar.
+  // Pré-Mistura segue direto pro Fracionamento, sem essa decisão.
+  if(!ehPremisturaLocal(opHall)){
+    abrirDecisaoFluxo(opHall);
+    return;
+  }
+  preencherCamposOP(Object.assign({}, opHall, { etapa: etapaInicialPorFamilia(opHall) }));
+  iniciarProducaoSeNecessario(opHall);
+}
+
+/* ── Modo "Digitar Nº": aceita OP mesmo que não esteja na lista carregada ── */
+function digitarOPManual(valor){
+  valor = String(valor || '').trim();
+  if(!valor){ limparCampos(); return; }
+  const opProd = emProducao.find(o => String(o.op) === valor);
+  const opHall = !opProd ? hall.find(o => String(o.op) === valor) : null;
+  if(opProd){
+    preencherCamposOP(opProd);
+  } else if(opHall){
+    if(!ehPremisturaLocal(opHall)){
+      abrirDecisaoFluxo(opHall);
+      return;
+    }
+    preencherCamposOP(Object.assign({}, opHall, { etapa: etapaInicialPorFamilia(opHall) }));
+    iniciarProducaoSeNecessario(opHall);
+  } else {
+    // OP não encontrada na lista carregada — libera preenchimento manual mesmo assim
+    opAtual = { op: valor, descricao: '', codProduto: '', qtde: '', etapa: etapasGrupos[0][0] };
+    document.getElementById('opInfo').classList.remove('ativo');
+    document.getElementById('numOP').value = valor;
+    atualizarCampoEtapa(etapasGrupos[0][0]);
+    document.getElementById('codigo').value = '';
+    document.getElementById('nomeProduto').value = '';
+    document.getElementById('data').value = new Date().toISOString().slice(0,10);
+    ['fsIdent','fsProduto','fsExecucao'].forEach(id => document.getElementById(id).disabled = false);
+    habilitarBotoes(true);
+    rotularBotoes(etapasGrupos[0][0]);
+    renderAcumulado(null);
+  }
+}
+
+function horaParaMinutos(hhmm){
+  if(!hhmm) return null;
+  const [h,m] = hhmm.split(':').map(Number);
+  return h*60 + m;
+}
+function recalcularTempo(){
+  const ini = horaParaMinutos(document.getElementById('horaInicio').value);
+  const fim = horaParaMinutos(document.getElementById('horaTermino').value);
+  const display = document.getElementById('tempoRealDisplay');
+  if(ini === null || fim === null){
+    if(display) display.textContent = '⏱ Preencha os horários';
+    return null;
+  }
+  let t = fim - ini;
+  if(t < 0) t += 24*60;
+  if(display) display.textContent = `⏱ ${t} minutos (${Math.floor(t/60)}h ${t%60}min)`;
+  return t;
+}
+
+/* Enter num campo não envia nada: o envio é sempre por um dos dois botões */
+document.getElementById('formRegistro').addEventListener('submit', ev => ev.preventDefault());
+
+/* ══════════════════════════════════════════════════════════
+   APONTAMENTO FRACIONADO (30/11/2026) — mesmo modelo da Braga/Monster
+   registrar(false) → apontamento do dia: a OP continua na etapa.
+   registrar(true)  → conclui a etapa: avança (ou finaliza a OP).
+   ══════════════════════════════════════════════════════════ */
+function habilitarBotoes(on){
+  document.getElementById('btnEnviar').disabled = !on;
+  document.getElementById('btnConcluir').disabled = !on;
+}
+function grupoEhUltimo(etapa){
+  const i = indiceDoGrupo(etapa);
+  return i === 0 || i === etapasGrupos.length - 1; // Fracionamento (Pré-Mistura) e Embalagem finalizam a OP
+}
+function rotularBotoes(etapa){
+  const btn = document.getElementById('btnConcluir');
+  const hint = document.getElementById('hintConcluir');
+  const nome = etapa || 'etapa';
+  if(grupoEhUltimo(etapa)){
+    btn.textContent = `🔒 Concluir ${nome} e finalizar a OP`;
+    hint.innerHTML = `Grava o apontamento de hoje <b>e finaliza a OP</b> (vai para Finalizadas). Não use se ainda houver ${escapeHtml(nome)} amanhã.`;
+  } else {
+    const idx = indiceDoGrupo(etapa);
+    const prox = idx >= 0 && etapasGrupos[idx+1] ? etapasGrupos[idx+1][0] : 'a próxima etapa';
+    const ehEnvase = String(etapa) === 'Envase';
+    btn.textContent = ehEnvase ? `➡️ Concluir Envase e avançar` : `➡️ Concluir ${nome} → ${prox}`;
+    hint.innerHTML = `Grava o apontamento de hoje <b>e encerra ${escapeHtml(nome)}</b>: a OP passa para ${ehEnvase ? 'a etapa escolhida acima' : escapeHtml(prox)} e não aceita mais apontamentos desta etapa. Não use se ainda houver ${escapeHtml(nome)} amanhã.`;
+  }
+  document.getElementById('hintDia').textContent = `A OP continua em ${nome}. Use este botão em todos os dias de produção.`;
+}
+function fmtNumBR(n){ return Number(n||0).toLocaleString('pt-BR', { maximumFractionDigits: 2 }); }
+function renderAcumulado(op){
+  const box = document.getElementById('acumuladoOP');
+  const lista = (op && op.parciais) || [];
+  if(!lista.length){ box.classList.remove('ativo'); return; }
+  const planejado = parseFloat(String(op.qtde||'').replace(/\./g,'').replace(',', '.')) || 0;
+  const acumulado = Number(op.qtdProduzidaAcumulada) || 0;
+  const dias = new Set(lista.map(p => p.data)).size;
+  const pct = planejado > 0 ? Math.min(100, acumulado / planejado * 100) : 0;
+  box.classList.add('ativo');
+  document.getElementById('acumuladoTxt').textContent =
+    `📅 Já lançado em ${op.etapa}: ${fmtNumBR(acumulado)}` + (planejado > 0 ? ` de ${fmtNumBR(planejado)} (${pct.toFixed(0)}%)` : '') + ` · ${dias} dia(s)`;
+  document.getElementById('acumuladoFill').style.width = pct.toFixed(1) + '%';
+  document.getElementById('historicoDia').innerHTML = `<table>
+    <tr><th>Data</th><th>Turno</th><th>Operador</th><th>Qtd.</th></tr>
+    ${lista.map(p => `<tr><td>${escapeHtml(p.data)}</td><td>${escapeHtml(p.turno||'–')}</td><td>${escapeHtml(p.operador||'–')}</td><td>${fmtNumBR(p.produzido)}</td></tr>`).join('')}
+  </table>`;
+}
+
+/* Envio seguro: cada apontamento tem um id_envio reaproveitado em toda
+   tentativa; o backend não grava o mesmo id duas vezes. */
+function novoIdEnvio(){
+  try{ if(window.crypto && crypto.randomUUID) return crypto.randomUUID(); }catch(e){}
+  return 'id-' + Date.now() + '-' + Math.random().toString(36).slice(2, 11);
+}
+function obterIdEnvio(p){
+  const chave = [p.op, p.data, p.turno, p.etapa, p.acao, p.produzido, p.hora_inicio].join('|');
+  let pend = null;
+  try{ pend = JSON.parse(localStorage.getItem('envio_pendente_liquidos')); }catch(e){}
+  if(pend && pend.chave === chave && pend.id) return pend.id;
+  const id = novoIdEnvio();
+  try{ localStorage.setItem('envio_pendente_liquidos', JSON.stringify({ chave, id })); }catch(e){}
+  return id;
+}
+function confirmarEnvio(){ try{ localStorage.removeItem('envio_pendente_liquidos'); }catch(e){} }
+async function enviarUmaVez(payload){
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 45000);
+  let resp;
+  try{ resp = await fetch(SHEETS_URL, { method:'POST', body: JSON.stringify(payload), signal: ctrl.signal }); }
+  catch(err){ const e = new Error(err.name === 'AbortError' ? 'O servidor não respondeu a tempo.' : 'Não foi possível alcançar o servidor.'); e.rede = true; throw e; }
+  finally{ clearTimeout(t); }
+  const texto = await resp.text();
+  let d;
+  try{ d = JSON.parse(texto); }catch(_){ const e = new Error('A resposta do servidor não chegou.'); e.rede = true; throw e; }
+  if(d.status !== 'ok') throw new Error(d.msg || 'Erro no servidor.');
+  return d;
+}
+async function enviarComRetentativa(payload, aoTentar){
+  let ultimo;
+  for(let t = 1; t <= 3; t++){
+    try{ return await enviarUmaVez(payload); }
+    catch(err){
+      ultimo = err;
+      if(!err.rede) break; // erro real do backend: repetir não ajuda
+      if(t < 3){ if(aoTentar) aoTentar(t + 1); await new Promise(r => setTimeout(r, 1500 * t)); }
+    }
+  }
+  throw ultimo;
+}
+
+async function registrar(encerrar){
+  if(!opAtual) return;
+
+  const btn = document.getElementById(encerrar ? 'btnConcluir' : 'btnEnviar');
+  const status = document.getElementById('statusMsg');
+  const form = document.getElementById('formRegistro');
+  if(!form.reportValidity()) return;
+
+  if(!document.getElementById('operador').value.trim()){
+    status.className = 'status-msg erro';
+    status.textContent = '⚠️ Selecione ao menos um colaborador.';
+    return;
+  }
+  const campoDestinoVisivel = document.getElementById('campoDestinoEnvase').style.display !== 'none';
+  const destinoEnvase = document.getElementById('destinoEnvase').value;
+  if(encerrar && campoDestinoVisivel && !destinoEnvase){
+    status.className = 'status-msg erro';
+    status.textContent = '⚠️ Confirme com o supervisor: essa OP segue para Rotulagem ou Embalagem?';
+    return;
+  }
+  const tempoParadaMin = Number(document.getElementById('tempoParada').value) || 0;
+  let tempoReal = recalcularTempo();
+  if(tempoReal !== null) tempoReal = Math.max(0, tempoReal - tempoParadaMin);
+
+  calcOEE();
+  if(!(Number(document.getElementById('metaHora').value) > 0)){
+    status.className = 'status-msg erro';
+    status.textContent = '⚠️ Informe a Meta/h (unidades por hora) — é obrigatória para o OEE.';
+    document.getElementById('metaHora').focus();
+    return;
+  }
+  const etapaForm = etapaAtualDoFormulario();
+  const hojeISO = (() => { const d = new Date(), f = n => String(n).padStart(2,'0'); return `${d.getFullYear()}-${f(d.getMonth()+1)}-${f(d.getDate())}`; })();
+  if(document.getElementById('data').value > hojeISO){
+    status.className = 'status-msg erro';
+    status.textContent = '⚠️ A data da produção não pode ser no futuro.';
+    return;
+  }
+
+  // Concluir é irreversível pelo formulário: confirmação dupla com o que já foi lançado
+  if(encerrar){
+    const emProd = emProducao.find(o => String(o.op) === String(opAtual.op));
+    const jaProd = emProd ? (Number(emProd.qtdProduzidaAcumulada) || 0) : 0;
+    const hojeProd = Number(document.getElementById('produzido').value) || 0;
+    const total = jaProd + hojeProd;
+    const planejada = Number(document.getElementById('qtdPlanejada').value) || 0;
+    const dias = emProd ? new Set((emProd.parciais || []).map(p => p.data)).size : 0;
+    const acao = grupoEhUltimo(etapaForm)
+      ? `CONCLUIR ${etapaForm.toUpperCase()} E FINALIZAR A OP ${opAtual.op}`
+      : `CONCLUIR ${etapaForm.toUpperCase()} DA OP ${opAtual.op}` + (campoDestinoVisivel ? ` E PASSAR PARA ${destinoEnvase.toUpperCase()}` : '');
+    let msg = `⚠️ ATENÇÃO — ${acao}\n\n` +
+      `Depois disso não é mais possível lançar ${etapaForm} nesta OP.\n` +
+      `Se ainda houver ${etapaForm} amanhã, cancele e use "Registrar Apontamento do Dia".\n\n` +
+      `Dias já lançados: ${dias}\nProduzido antes: ${fmtNumBR(jaProd)}\nNeste apontamento: ${fmtNumBR(hojeProd)}\n` +
+      `Total: ${fmtNumBR(total)}` + (planejada > 0 ? ` de ${fmtNumBR(planejada)} planejados (${Math.round(total/planejada*100)}%)` : '');
+    if(planejada > 0 && total < planejada * 0.9) msg += `\n\n🚩 O total está abaixo de 90% do planejado. Tem certeza de que ${etapaForm} acabou?`;
+    if(!confirm(msg + '\n\nConfirmar?')) return;
+    if(!confirm(`Última confirmação: ${acao} agora?`)) return;
+  }
+
+  const payload = {
+    acao: encerrar ? 'concluir_etapa' : 'registrar_parcial',
+    data: document.getElementById('data').value.split('-').reverse().join('/'),
+    turno: document.getElementById('turno').value,
+    op: opAtual.op,
+    codigo: document.getElementById('codigo').value,
+    produto: document.getElementById('nomeProduto').value,
+    operador: document.getElementById('operador').value,
+    maquina: document.getElementById('maquina').value,
+    meta_hora: document.getElementById('metaHora').value,
+    hora_inicio: document.getElementById('horaInicio').value,
+    hora_termino: document.getElementById('horaTermino').value,
+    produzido: document.getElementById('produzido').value,
+    unid_produzida: document.getElementById('unidProduzida').value,
+    refugo: document.getElementById('refugo').value,
+    unid_refugo: document.getElementById('unidRefugo').value,
+    retrabalho: document.getElementById('retrabalho').value,
+    unid_retrabalho: document.getElementById('unidRetrabalho').value,
+    obs: document.getElementById('obs').value,
+    processo: '',
+    etapa: etapaForm,
+    tempo_real: tempoReal,
+    tempo_parada: tempoParadaMin,
+    motivo_parada: (function(){
+      const sel = document.getElementById('motivoParada').value;
+      if(sel === 'Outro') return document.getElementById('outroMotivoParada').value || 'Outro';
+      return sel;
+    })(),
+    qtd_planejada: document.getElementById('qtdPlanejada').value,
+    perda_processo: document.getElementById('perdaProcesso').value,
+    unid_perda: document.getElementById('unidPerda').value,
+    proxima_etapa_escolhida: (encerrar && campoDestinoVisivel) ? destinoEnvase : '',
+    oee_d: ultimoOEE.d,
+    oee_p: ultimoOEE.p,
+    oee_q: ultimoOEE.q,
+    oee: ultimoOEE.oee
+  };
+
+  payload.id_envio = obterIdEnvio(payload);
+  const textoBtn = btn.textContent;
+  habilitarBotoes(false);
+  btn.textContent = '⏳ Enviando...';
+  status.className = 'status-msg carregando';
+  status.textContent = 'Enviando registro...';
+
+  try{
+    const d = await enviarComRetentativa(payload, n => { btn.textContent = `⏳ Reenviando (${n}/3)...`; });
+    confirmarEnvio();
+    const opNum = opAtual.op;
+    const jaEstava = d.duplicado === true;
+    if(!encerrar){
+      status.className = 'status-msg ok';
+      status.textContent = jaEstava
+        ? `💾 Este apontamento da OP ${opNum} já constava — nada foi duplicado.`
+        : `💾 Apontamento do dia registrado! OP ${opNum} continua em ${etapaForm}.`;
+      // Recarrega e mantém a OP selecionada, já com o acumulado atualizado
+      await carregarDados();
+      const op = emProducao.find(o => String(o.op) === String(opNum));
+      if(op){
+        setModo('selecionar');
+        document.getElementById('selOP').value = opNum;
+        ['horaInicio','horaTermino','produzido','refugo','retrabalho','tempoParada','obs'].forEach(id => {
+          const el = document.getElementById(id); if(el) el.value = (id === 'obs' ? '' : (el.defaultValue || ''));
+        });
+        preencherCamposOP(op);
+      }
+      return;
+    }
+    status.className = 'status-msg ok';
+    status.textContent = jaEstava
+      ? `✅ OP ${opNum}: esta conclusão já constava — nada foi duplicado.`
+      : (grupoEhUltimo(etapaForm) ? `✅ ${etapaForm} concluída — OP ${opNum} finalizada!` : `✅ ${etapaForm} concluída — OP ${opNum} avançou de etapa.`);
+    form.reset();
+    limparCampos();
+    toggleOutroParada();
+    document.getElementById('selOP').value = '';
+    document.getElementById('inputOPManual').value = '';
+    setTimeout(carregarDados, 1500);
+  }catch(e){
+    console.error(e);
+    status.className = 'status-msg erro';
+    status.textContent = e.rede
+      ? '⚠️ ' + e.message + ' O apontamento PODE ter sido gravado. Se reenviar, pode enviar sem medo: o sistema reconhece o reenvio e não duplica.'
+      : '⚠️ ' + e.message;
+  }finally{
+    btn.textContent = textoBtn;
+    if(opAtual) habilitarBotoes(true);
+  }
+}
+
+carregarDados();
+setInterval(carregarDados, 30000);
+</script>
+</body>
+</html>
